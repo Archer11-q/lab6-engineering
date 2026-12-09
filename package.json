@@ -1,0 +1,25 @@
+{
+  "name": "lab6-engineering",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "api": "node server/server.mjs",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "start": "node server/prod-server.mjs"
+  },
+  "dependencies": {
+    "@tanstack/vue-query": "^5.108.7",
+    "dompurify": "^3.5.1",
+    "pinia": "^4.1.0",
+    "vue": "^3.5.47",
+    "vue-router": "^5.6.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.1.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  }
+}
