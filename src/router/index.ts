@@ -1,10 +1,13 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHashHistory, createWebHistory } from 'vue-router'
 import UserProfile from '../views/UserProfile.vue'
 import FansList from '../views/FansList.vue'
 
 // 任务四 鉴权三层之一：守卫管"进不进得来"
 const router = createRouter({
-  history: createWebHistory(import.meta.env.BASE_URL),
+  history:
+    import.meta.env.VITE_STATIC_DEMO === 'true'
+      ? createWebHashHistory(import.meta.env.BASE_URL)
+      : createWebHistory(import.meta.env.BASE_URL),
   routes: [
     { path: '/', redirect: '/user/42' },
     { path: '/user/:id(\\d+)', component: UserProfile, meta: { requiresAuth: true } },
